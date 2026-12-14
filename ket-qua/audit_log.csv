@@ -1,0 +1,9 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,cam03,cam03,P3,calib_step,"lech 1.10 deg tu frame 8-19 (vuot moc 0.5 deg ~9 px); nghi SNS"
+sequence_01,10,3,,P3,size_drift,"kich thuoc lech 25% so voi frame dau (frame 10-19); nghi LBL/MDL"
+sequence_03,0,cam05,cam05,P3,moving_only,"moving-static 9.7 px tren cam05 (frame 0-9); nghi dong bo SNS/PRC"
+sequence_03,6,2,,P3,yaw_flip,"lat yaw 180 deg (frame 6-9); loi gan nhan LBL"
+sequence_03,11,4,,P3,implied_speed,"toc do ngam 84 m/s (frame 11-12); nham ID/box sai LBL/MDL"
+sequence_03,11,6,,P3,implied_speed,"toc do ngam 84 m/s (frame 11-12); nham ID/box sai LBL/MDL"
+sequence_04,0,5,,P3,size_plausible,"l=9.50 m vuot khung xe con (frame 0-19); loi kich thuoc LBL/MDL"
+sequence_04,4,90,,P3,no_support,"< 10 pts (8 frames, thieu residual, frame 4-11); giu kiem them"

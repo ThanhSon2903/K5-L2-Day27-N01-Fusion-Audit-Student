@@ -1,0 +1,13 @@
+# Day 27 thresholds. Branch A: change only these numbers and say why in decision.md.
+calib_deg: 0.5                # lý do: tiêu chí lô cố định 0.5 deg (~9 px tại tâm ảnh, fx=1000 px), không đổi theo kiểm tra labkit
+calib_min_frames: 3           # lý do: giữ mặc định để lọc nhiễu 1-2 frame, bắt lỗi bước nhảy/đồng bộ kéo dài
+moving_px: 5.0                # lý do: tách 2 đuôi residual (6.6 và 8.5 px) khỏi cụm 1.4-4.8 px, tránh sát trung vị
+moving_speed_ms: 5.0          # lý do: 25/41 track <= 0.75 m/s (xe đỗ/track 90), 16/41 track ở cụm 6.77-13.36 m/s
+size_cv: 0.05                 # lý do: 38/41 track = 0.0, 2 track nhẹ ~0.021, 1 đuôi seq01/track 3 = 0.1111
+yaw_jump_deg: 90              # lý do: 40/41 track = 0.0 deg, 1 đuôi lật yaw seq03/track 2 = 180.0 deg
+v_max_car_ms: 50              # lý do: giữ ngưỡng trần tốc độ an toàn (cụm xe chạy 6.77-13.36 m/s)
+no_support_frames: 3          # lý do: giữ mặc định; seq04 track 90 (8 frames, thiếu residual) cần kiểm tra riêng
+min_points: 10                # lý do: giữ mặc định theo bộ kiểm tra L2
+match_gate_px: 120            # lý do: giữ mặc định cho phép chiếu cuboid lên cam01/cam03/cam05
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}  # lý do: 40/41 track l_mean 4.21-4.90 m, tách đuôi seq04/track 5 = 9.50 m
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]  # lý do: bật đủ bộ luật Branch A (cần lưu ý yaw_flip nếu labkit có check)
